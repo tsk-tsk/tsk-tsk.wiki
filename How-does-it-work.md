@@ -1,20 +1,54 @@
-Running of a Scala program directly by a shell is possible provided that the Scala file is made executable
-(`chown +x YourProgram.scala`) and that it is at the same time valid shell and valid Scala program.
+You can run Scala programs directly in a shell whenever:
+1. the Scala file name ends with `.scala` and has the executable bit set (run `chown +x YourProgram.scala`)
+2. it is a valid shell program at the same time
+3. the shell program does whatever is necessary to turn the Scala source into executable form and to run it
 
-That can be achieved by starting the file with `// 2> /dev/null \` line, then having a `/*` line, then some shell
-code in the following lines and then a `*/` line, after which the actual Scala source code follows - example:
+This page goes into details of the 2nd point and gives an overview of the 3rd one.
+
+TSK relies on the fact, that by default shells don't stop at the first error. This, combined with another shell feature
+(`\` at the end of the line) allows one to create a working shell script, which is at the same time fine Scala for the standard,
+unmodified Scala compiler.
+
+Consider the following example, syntax-highlighted as Scala source in the left column and as shell source in the right column:
+
+<table>
+<tr>
+  <th>Scala</th>
+  <th>Shell</th>
+<tr>
+  <td>
 
 ```scala
 // 2> /dev/null \
 /*
 source $(curl -sL git.io/boot-tsk | sh)
-run
+run; exit
  */
 object Hello extends App { println("Hello") }
 ```
 
-This way the script stays valid Scala (first line: an inline comment, next lines: a block comment, rest: regular Scala)
-and at the same time it can be usefully run by the shell - here is how shell interprets it:
+  </td>
+  <td>
+
+```shell
+// 2> /dev/null \
+/*
+source $(curl -sL git.io/boot-tsk | sh)
+run; exit
+ */
+object Hello extends App { println("Hello") }
+```
+
+  </td>
+</tr>
+</table>
+
+If you wear Scala compiler glasses (the left column), you will recognize an inline comment (line 1), then a block
+comment spanning lines 2 to 5 and then a Scala program (singleton `object` extending the `App` trait).
+It's only when you read it as a programmer, then the content of the comments is bit unusual, but the compiler ignores
+it anyway. 
+
+Things get more interesting if you try to wear Shell interpreter glasses (the right column):
 1. This first line is an invalid attempt of execution of a program (because `//` is not a file - it is the top-level
    root directory). The shell normally displays a respective error, but the `2> /dev/null` part suppresses it.
    The last character of the line (`\`) indicates that the line hasn't yet ended and it continues at the next line.
@@ -30,8 +64,6 @@ and at the same time it can be usefully run by the shell - here is how shell int
    and libraries are downloaded) and finally executes the program with a Java Virtual Machine. When the Scala program
    ends running, the script exits, because `run` is using `exec` internally (script process gets replaced by JVM
    process), so the shell won't see (and won't be confused) the Scala source code, nor by the closing of the Scala comment
-   block (`*/`).
-
-TSK relies on the fact, that by default shells don't stop at the first error (the attempt of execution of invalid `//`
-program). This, combined with another shell feature (`\` at the end of the line) allows one to create a working shell
-script, which is at the same time fine Scala for the standard, unmodified Scala compiler.
+   block (`*/`). The `exit` at the end is an additional safety measure to prevent shell from trying to interpret Scala.
+   It is for situations when `source` fails and therefore `run` is not defined (for example if network is unavailable
+   and TSK is not stored on the machine yet)
