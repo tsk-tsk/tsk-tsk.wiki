@@ -1,5 +1,5 @@
 You can run Scala programs directly in a shell whenever:
-1. the Scala file name ends with `.scala` and has the executable bit set (run `chown +x YourProgram.scala`)
+1. the Scala file has the executable bit set (run `chown +x YourProgram.scala`)<sup>[1](#myfootnote1)</sup>
 2. it is a valid shell program at the same time
 3. the shell program does whatever is necessary to turn the Scala source into executable form and to run it
 
@@ -67,3 +67,6 @@ Things get more interesting if you try to wear Shell interpreter glasses (the ri
    block (`*/`). The `exit` at the end is an additional safety measure to prevent shell from trying to interpret Scala.
    It is for situations when `source` fails and therefore `run` is not defined (for example if network is unavailable
    and TSK is not stored on the machine yet)
+
+-----
+<a name="TSK_extra_requirement">1</a> An additional requirement of TSK is that the script file name ends with `.scala`. The limitation comes from current implementation (internal usage of Bloop) but it comes with certain benefits: good editor support and easy upgrade path to a proper Scala project when the script grows.
