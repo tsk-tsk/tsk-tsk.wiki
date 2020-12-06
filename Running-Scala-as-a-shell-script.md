@@ -1,3 +1,5 @@
+### Introduction
+
 You can run Scala programs directly in a shell whenever:
 1. the Scala file has the executable bit set (run `chown +x YourProgram.scala`)<sup>[1](#TSK_extra_requirement)</sup>
 2. it is a valid shell program at the same time
@@ -43,10 +45,14 @@ object Hello extends App { println("Hello") }
 </tr>
 </table>
 
+### Scala compiler perspective
+
 If you wear Scala compiler glasses (the left column), you will recognize an inline comment (line 1), then a block
 comment spanning lines 2 to 5 and then a Scala program (singleton `object` extending the `App` trait).
 It's only when you read it as a programmer, then the content of the comments is bit unusual, but the compiler ignores
 it anyway. 
+
+### Shell interpreter perspective
 
 Things get more interesting if you try to wear Shell interpreter glasses (the right column):
 1. This first line is an invalid attempt of execution of a program (because `//` is not a file - it is the top-level
@@ -67,6 +73,12 @@ Things get more interesting if you try to wear Shell interpreter glasses (the ri
    block (`*/`). The `exit` at the end is an additional safety measure to prevent shell from trying to interpret Scala.
    It is for situations when `source` fails and therefore `run` is not defined (for example if network is unavailable
    and TSK is not stored on the machine yet)
+
+### Consequences
+
+While Scala compiler checks your program before running, shell does not, so care needs to be taken to ensure that the shell preamble is correct. When you use IDE or a smart editor, they like to automatically insert some code to the top of the file (like automatic package declaration or import organization). If the import or package keyword gets put before the TSK preamble, then shell will try to run them. Usually nothing bad will happen apart from some errors being displayed to standard error. But if import or package programs exist on the system, then they will be run.
+
+Running a TSK-powered script may take some time on a fresh system, because a number of dependencies, including some big ones need to be downloaded during first run. Be especially mindful that when you prepare a Docker image which needs to be starting up quickly, do not only ADD your script on it, but also RUN your script in some no-operation mode (for example with --help or --version, depends on your script). This way the dependencies will be installed to the image already during the build and your container will start up fast.
 
 -----
 <a name="TSK_extra_requirement">1</a> An additional requirement of TSK is that the script file name ends with `.scala`. The limitation comes from current implementation (internal usage of Bloop) but it comes with certain benefits: good editor support and easy upgrade path to a proper Scala project when the script grows.
