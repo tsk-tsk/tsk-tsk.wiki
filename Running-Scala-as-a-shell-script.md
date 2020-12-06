@@ -63,7 +63,7 @@ Things get more interesting if you try to wear Shell interpreter glasses (the ri
 5. The `run` helper function prepares the program for the execution (which includes making sure all the tools
    and libraries are downloaded) and finally executes the program with a Java Virtual Machine. When the Scala program
    ends running, the script exits, because `run` is using `exec` internally (script process gets replaced by JVM
-   process), so the shell won't see (and won't be confused) the Scala source code, nor by the closing of the Scala comment
+   process), so the shell won't see (and won't be confused by) the Scala source code, nor by the closing of the Scala comment
    block (`*/`). The `exit` at the end is an additional safety measure to prevent shell from trying to interpret Scala.
    It is for situations when `source` fails and therefore `run` is not defined (for example if network is unavailable
    and TSK is not stored on the machine yet)
