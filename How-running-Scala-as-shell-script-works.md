@@ -1,5 +1,5 @@
 You can run Scala programs directly in a shell whenever:
-1. the Scala file has the executable bit set (run `chown +x YourProgram.scala`)<sup>[1](#myfootnote1)</sup>
+1. the Scala file has the executable bit set (run `chown +x YourProgram.scala`)<sup>[1](#TSK_extra_requirement)</sup>
 2. it is a valid shell program at the same time
 3. the shell program does whatever is necessary to turn the Scala source into executable form and to run it
 
