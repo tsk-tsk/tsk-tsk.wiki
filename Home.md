@@ -151,7 +151,7 @@ so you don't need to pass them explicitly to `run` function invocation.
   - Java Virtual Machine gets installed using Coursier (*)
   - Scala code gets compiled using Bloop (results of the compilation land to one of the `.bloop` subdirectories). This is not cached in the current version of TSK, but the compilation is incremental anyway, so recompiles are quite fast. This is likely to be even faster in the future [with the caching added](https://github.com/tsk-tsk/tsk-tsk/issues/21).
   - Java Virtual Machine is launched to execute the compiled Scala program
-- `exit` (nor the following Scala code) is not called because the script process has been replaced by the JVM (it's how `exec` works). But in case of TSK download failure the `run` function would be not defined and `exit` would stop the shell
+- `exit` is *not* being called because the script process has been already replaced by the JVM (it's done using `exec` call). But in case of TSK download failure the `run` function would be not defined and `exit` would stop the shell
 
 ## Resource aftermath
 
