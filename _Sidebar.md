@@ -1,13 +1,13 @@
-# Introduction
+# [Introduction](Home#introduction)
 # [TSK Basics](Home#tsk-basics)
-## The anatomy of a TSK-powered script
-### TSK preamble
-#### Scala compiler pacifier
-#### TSK functions import
-#### TSK execution
-#### Last-resort exit
-### Scala source code
-## Runtime overview
-## Resource aftermath
-# Features
-## External libraries
+## [The anatomy of a TSK-powered script](Home#the-anatomy-of-a-tsk-powered-script)
+### [TSK preamble](Home#tsk-preamble)
+#### [Scala compiler pacifier](Home#scala-compiler-pacifier)
+#### [TSK functions import](Home#tsk-functions-import)
+#### [TSK execution](Home#tsk-execution)
+#### [Last-resort exit](Home#last-resort-exit)
+### [Scala source code](Home#scala-source-code)
+## [Runtime overview](Home#runtime-overview)
+## [Resource aftermath](Home#resource-aftermath)
+# [Features](Home#features)
+## [External libraries](Home#external-libraries)
