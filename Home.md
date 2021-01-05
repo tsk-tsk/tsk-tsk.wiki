@@ -54,12 +54,12 @@ Look how would the shell syntax highlighting work for that line:
 ```shell
 // 2> /dev/null; source $(curl -sL https://git.io/boot-tsk | sh); run; exit
 ```
-Suddenly the grey comment is full of colours! What are the instructions about then? Let's see. Note, that in shell the semicolon character (`;`) is used to separate statements which occur in a single line. It's an equivalent of writing the same statements in multiple lines like these:
+Suddenly the grey comment is full of colours! What are the instructions about then? Let's see. Note, that in shell the semicolon character (`;`) is used to separate statements which occur in a single line. It's an equivalent of writing the same statements in multiple lines like these (I've let myself to add an extra comment to each):
 ```shell
-// 2> /dev/null
-source $(curl -sL https://git.io/boot-tsk | sh)
-run
-exit
+// 2> /dev/null                                       # Scala compiler pacifier
+source $(curl -sL https://git.io/boot-tsk | sh)       # TSK functions import
+run                                                   # TSK execution
+exit                                                  # Last-resort exit
 ```
 So this TSK preamble is made of four distinct instructions that the shell is going to execute - let's discuss them one by one.
 
