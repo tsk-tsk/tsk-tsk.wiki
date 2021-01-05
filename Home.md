@@ -143,7 +143,7 @@ Without further ado, here's what happens when you run `./URLGrep.scala`:
 - the shell sources the TSK definitions. This is side-effect free, but some small programs (like `uname`) are being run to detect
 the system and what is available already there. Additionally the script invocation arguments are being captured for your convenience,
 so you don't need to pass them explicitly to `run` function invocation.
-- `run` invocation completes the last bits necessary for the Scala program execution and executes it (using `exec`, which replaces the current process with Java Virtual Machine process, that runs the Scala program):
+- `run` invocation fetches the remaining dependencies, compiles and executes the Scala program using a Java Virtual Machine:
   - [Coursier](https://get-coursier.io/) gets installed (*)
   - [Bloop](https://scalacenter.github.io/bloop/) gets installed using Coursier (*)
   - Bloop configuration is generated to the `.bloop` directory under the script's base directory (*)
