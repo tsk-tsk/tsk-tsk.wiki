@@ -115,8 +115,8 @@ Makes sure that the shell never tries to execute Scala code.
 
 There will be situations in which TSK is neither available locally nor can be downloaded, for example because of a temporary network failure.
 In these scenarios the `source` step will fail, `run` function will have no chance to exit the script because it won't even be defined.
-The explicit `exit` at the end of the TSK preamble is the last-resort protection from shell trying to execute the Scala code mindlessly
-- and with potential harm! :fearful: Remember that (by default) shells simply carry on and don't exit on failure.
+The explicit `exit` at the end of the TSK preamble is the last-resort protection from shell trying to execute the Scala code mindlessly -
+and with potential harm! :fearful: Remember that (by default) shells simply carry on and don't exit on failure.
 
 ### Scala source code
 
