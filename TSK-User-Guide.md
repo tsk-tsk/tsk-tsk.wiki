@@ -50,7 +50,7 @@ So we've got four distinct instructions that the shell is going to execute - let
 ```shell
 // 2> /dev/null
 ```
-It's only function is to hide shell commands from the Scala compiler.
+Its only function is to hide shell commands from the Scala compiler.
 
 Without it, the Scala compiler would trip on the shell instructions that follow, preventing compilation, generating red squiggles
 in editors and other problems in Scala tooling.
