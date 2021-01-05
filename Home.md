@@ -13,7 +13,7 @@ rich Scala ecosystem.
 If you are like me, you will want to get some comprehension of how things are going to work before running them.
 This section aims to give you the basic understanding of how TSK works. Later sections refer to the information presented here.
 
-If you are more into live experiments, that's fine! Feel free to skip straight to the TSK features or simply check out the [examples](https://github.com/tsk-tsk/tsk-tsk/tree/trunk/examples), that you can run, tweak and check the results.
+If you are more into live experiments, that's fine! Feel free to skip straight to the [[TSK features|tsk-features]] or simply check out the [examples](https://github.com/tsk-tsk/tsk-tsk/tree/trunk/examples), that you can run, tweak and check the results.
 
 ## The anatomy of a TSK-powered script
 
