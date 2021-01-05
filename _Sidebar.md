@@ -1,5 +1,5 @@
-# Overview
-# [TSK Basics](TSK-Basics)
+# Introduction
+# [TSK Basics](Home#tsk-basics)
 ## The anatomy of a TSK-powered script
 ### TSK preamble
 #### Scala compiler pacifier
