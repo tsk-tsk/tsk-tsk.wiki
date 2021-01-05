@@ -9,9 +9,15 @@ it will then demo the most important features of TSK, notably libraries and repo
 rich Scala ecosystem.
 
 # TSK Basics
+
+If you are like me, you will want to get some comprehension of how things are going to work before running them.
+This section aims to give you the basic understanding of how TSK works. Later sections refer to the information presented here.
+
+If you are more into live experiments, that's fine! Feel free to skip straight to the TSK features or simply check out the [examples](https://github.com/tsk-tsk/tsk-tsk/tree/trunk/examples), that you can run, tweak and check the results.
+
 ## The anatomy of a TSK-powered script
 
-Let's recall the URLGrep script presented in the README:
+Let's recall the URLGrep script presented in the [README](https://github.com/tsk-tsk/tsk-tsk/blob/trunk/README.md#example):
 ```scala
 // 2> /dev/null; source $(curl -sL https://git.io/boot-tsk | sh); run; exit
 
@@ -31,8 +37,8 @@ object URLGrep {
 ```
 
 Leaving stylistic choices aside, it is a syntactically valid Scala source file. One detail that stands out in particular is the first line.
-It is a Scala line comment (`// any sequence of characters up to end of line` syntax), so Scala compiler ignores it anyway,
-but normally comments are meant to contain some helper information for humans. In TSK-powered scripts however, the first line(s) (called TSK preamble) are meant to be executed by a Unix shell.
+It is a Scala line comment (`// any sequence of characters up to end of line` syntax) - so Scala compiler ignores it anyway -
+but normally comments are meant to contain some helper information for humans. In TSK-powered scripts however, the first line(s) are meant to be executed by a Unix shell. These lines are called TSK preamble.
 
 So the high-level anatomy of a script powered by TSK is:
 - TSK preamble (shell commands disguised as Scala comment)
