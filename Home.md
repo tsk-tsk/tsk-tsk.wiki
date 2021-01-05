@@ -1,7 +1,7 @@
 # Introduction
 
 TSK - The Scripting Kit aims to deliver the best possible experience of writing scripts in Scala.
-It tries to marry the quick turnaround and zero-dependency approach of the Unix shell with the compile-time safety,
+It tries to combine the quick turnaround and zero-dependency approach of the Unix shell with the compile-time safety,
 modern functional programming features and rich library ecosystem of Scala.
 
 This page will explain you the basics of TSK, so you become comfortable with editing the scripts;
@@ -30,9 +30,21 @@ object URLGrep {
 }
 ```
 
-It starts with a line, that Scala compiler recognizes as a line comment (`// any sequence of characters up to end of line` syntax), something to ignore while doing its work.
+Leaving stylistic choices aside, it is a syntactically valid Scala source file. One detail that stands out in particular is the first line.
+It is a Scala line comment (`// any sequence of characters up to end of line` syntax), so Scala compiler ignores it anyway,
+but normally comments are meant to contain some helper information for humans. In TSK-powered scripts however, the first line(s) (called TSK preamble) are meant to be executed by a Unix shell.
 
-However, first and foremost, the script is executed by a Unix shell. For the shell that line is not a comment (shell comments start with `#`), it is a sequence of instructions to execute. Look how would the shell syntax highlighting work for that line:
+So the high-level anatomy of a script powered by TSK is:
+- TSK preamble (shell commands disguised as Scala comment)
+- Scala source code
+
+Let's discuss both!
+
+### TSK preamble
+
+Unlike Scala, a Unix shell does not treat lines starting with `//` as comments (shell comments start with `#`).
+For a Unix shell the TSK preamble is simply a sequence of instructions to execute.
+Look how would the shell syntax highlighting work for that line:
 ```shell
 // 2> /dev/null; source $(curl -sL https://git.io/boot-tsk | sh); run; exit
 ```
@@ -43,9 +55,9 @@ source $(curl -sL https://git.io/boot-tsk | sh)
 run
 exit
 ```
-So we've got four distinct instructions that the shell is going to execute - let's discuss them one by one.
+So this TSK preamble is made of four distinct instructions that the shell is going to execute - let's discuss them one by one.
 
-### Scala compiler pacifier
+#### Scala compiler pacifier
 
 ```shell
 // 2> /dev/null
@@ -62,7 +74,7 @@ are ignored). Shell detects the problem and reports it dutifully, but we suppres
 How is the error not stopping the shell from executing past that point? Well, by default shells don't stop on an error :smiley: -
 TSK leverages that quirk to harmoniously combine two different syntaxes in one file.
 
-### TSK functions import
+#### TSK functions import
 
 ```shell
 source $(curl -sL https://git.io/boot-tsk | sh)
@@ -76,7 +88,7 @@ The bootloader installs the actual TSK and outputs the path to the actual TSK fi
 The path to TSK is then passed to the `source` command, which evaluates it, so all TSK definitions (most notably the `run` function)
 end up in the current scope and can be called later.
 
-### TSK execution
+#### TSK execution
 
 ```shell
 run
@@ -87,7 +99,7 @@ This is where the most of TSK action takes place. Various aspects of the runtime
 variables that you can set earlier in the TSK preamble. The most important of these variables is `dependencies` which
 enumerates libraries, that the script will use. The full reference of variables is available [here](https://github.com/tsk-tsk/tsk-tsk/wiki/Variable-reference).
 
-### Ensuring a clean fallback exit
+#### Last-resort exit
 
 ```shell
 exit
@@ -95,10 +107,17 @@ exit
 
 Makes sure that the shell never tries to execute Scala code.
 
-There can be situations in which TSK is neither available locally nor can be downloaded, for example because of a temporary network failure.
-In these scenarios the `source` step would fail, `run` function would have no chance to exit the script because it would be not defined.
-The explicit `exit` at the end of the TSK preamble is a last resort protection from shell trying to execute the Scala code mindlessly
+There will be situations in which TSK is neither available locally nor can be downloaded, for example because of a temporary network failure.
+In these scenarios the `source` step will fail, `run` function will have no chance to exit the script because it will be not defined.
+The explicit `exit` at the end of the TSK preamble is the last-resort protection from shell trying to execute the Scala code mindlessly
 (and with potential harm, remember that by default shells simply carry on and don't exit on failure).
+
+### Scala source code
+
+This is just valid Scala syntax, plain and simple. If it's boring then that was a goal! :smile: No special constructs,
+nothing that wouldn't be supported or understood by the existing Scala tooling. You can use all Scala constructs you would normally use
+in your Scala programs, but mind, that Scala compiler plugins (like the [Kind Projector](https://github.com/typelevel/kind-projector)) are not supported currently and possibly neither in the future. The TSK philosophy is to help you kick-start a thing and to help you migrate
+to a fully blown (SBT / Mill) project when you need it, but not to try to replace the build tools.
 
 ## Runtime overview
 
