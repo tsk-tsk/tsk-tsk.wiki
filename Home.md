@@ -50,7 +50,7 @@ So we've got four distinct instructions that the shell is going to execute - let
 ```shell
 // 2> /dev/null
 ```
-Its only function is to hide shell commands from the Scala compiler.
+Hides shell commands from the Scala compiler.
 
 Without it, the Scala compiler would trip on the shell instructions that follow, preventing compilation, generating red squiggles
 in editors and other problems in Scala tooling.
@@ -58,6 +58,7 @@ in editors and other problems in Scala tooling.
 For the shell it's an invalid instruction - technically it is an attempt to execute a program specified by a path (`//`)
 but the path doesn't lead to any executable file but to a directory - to the root directory (`/`, as slashes at the end of a path
 are ignored). Shell detects the problem and reports it dutifully, but we suppress the error messages (`bash: //: Is a directory`) by redirecting them to `/dev/null`.
+
 How is the error not stopping the shell from executing past that point? Well, by default shells don't stop on an error :smiley: -
 TSK leverages that quirk to harmoniously combine two different syntaxes in one file.
 
@@ -66,13 +67,21 @@ TSK leverages that quirk to harmoniously combine two different syntaxes in one f
 ```shell
 source $(curl -sL https://git.io/boot-tsk | sh)
 ```
+Ensures that TSK is installed and makes its definitions available in the current scope.
+
+The shell construct `command_one $(command_two)` runs the `command_two` and passes its output as an argument to the `command_one` invocation.
+So in this case the `curl -sL https://git.io/boot-tsk | sh` command is being run first: `curl` downloads `boot-tsk`,
+the TSK bootloader script and pipes it (` | sh`) to the shell for evaluation.
+The bootloader installs the actual TSK and outputs the path to the actual TSK file.
+The path to TSK is then passed to the `source` command, which evaluates it, so all TSK definitions (most notably the `run` function)
+end up in the current scope and can be called later.
 
 ### TSK execution
 
 ```shell
 run
 ```
-Ensures that everything that's needed is downloaded, sources are compiled, runs the Scala program and exits the script.
+Ensures that all required dependencies are downloaded, sources are compiled, runs the Scala program and exits the script.
 
 This is where the most of TSK action takes place. Various aspects of the runtime behaviour are controlled by TSK environment
 variables that you can set earlier in the TSK preamble. The most important of these variables is `dependencies` which
@@ -98,4 +107,3 @@ The explicit `exit` at the end of the TSK preamble is a last resort protection f
 # Features
 
 ## External libraries
-
