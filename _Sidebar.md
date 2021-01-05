@@ -11,3 +11,4 @@
   - [Resource aftermath](Home#resource-aftermath)
 - [Features](Home#features)
   - [External libraries](Home#external-libraries)
+- [[Variable reference|Variable-reference]]
