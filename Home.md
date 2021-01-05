@@ -120,9 +120,9 @@ and with potential harm! :fearful: Remember that (by default) shells simply carr
 
 ### Scala source code
 
-This is just valid Scala syntax, plain and simple. If it's boring then that was a goal! :smile: No special constructs,
-nothing that wouldn't be supported or understood by the existing Scala tooling. You can use all Scala constructs you would normally use
-in your Scala programs, but mind, that Scala compiler plugins (like the [Kind Projector](https://github.com/typelevel/kind-projector)) are not supported currently and possibly neither in the future. The TSK philosophy is to help you kick-start a thing and to help you migrate
+This is just valid Scala syntax, plain and simple. If it's boring then that is by desing, sorry! :wink: No special constructs,
+nothing that wouldn't be supported (or understood) by the existing Scala tooling. You can use all Scala constructs you would normally use
+in your Scala programs, but mind, that Scala compiler plugins (like the [Kind Projector](https://github.com/typelevel/kind-projector)) are not supported currently and possibly neither in the future. The TSK philosophy is to help you kick-start a thing, and to help you migrate
 to a fully blown (SBT / Mill) project when you need it, but not to try to replace the build tools.
 
 ## Runtime overview
