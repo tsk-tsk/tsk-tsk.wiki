@@ -48,7 +48,7 @@ Look how would the shell syntax highlighting work for that line:
 ```shell
 // 2> /dev/null; source $(curl -sL https://git.io/boot-tsk | sh); run; exit
 ```
-Suddenly the grey comment is full of colours! What are the instructions about then? Let's see. Note, that in shell the semicolon character (`;`) is used to separate statements which occur in a single line. It's an equivalent of writing the same statements in multiple lines like that:
+Suddenly the grey comment is full of colours! What are the instructions about then? Let's see. Note, that in shell the semicolon character (`;`) is used to separate statements which occur in a single line. It's an equivalent of writing the same statements in multiple lines like these:
 ```shell
 // 2> /dev/null
 source $(curl -sL https://git.io/boot-tsk | sh)
@@ -82,9 +82,9 @@ source $(curl -sL https://git.io/boot-tsk | sh)
 Ensures that TSK is installed and makes its definitions available in the current scope.
 
 The shell construct `command_one $(command_two)` runs the `command_two` and passes its output as an argument to the `command_one` invocation.
-So in this case the `curl -sL https://git.io/boot-tsk | sh` command is being run first: `curl` downloads `boot-tsk`,
-the TSK bootloader script and pipes it (` | sh`) to the shell for evaluation.
-The bootloader installs the actual TSK and outputs the path to the actual TSK file.
+So in this case the `curl -sL https://git.io/boot-tsk | sh` command is being run first: `curl` downloads `boot-tsk`
+(the TSK bootloader script) and pipes it to the shell for evaluation.
+The bootloader installs the actual TSK and outputs the path to it.
 The path to TSK is then passed to the `source` command, which evaluates it, so all TSK definitions (most notably the `run` function)
 end up in the current scope and can be called later.
 
@@ -108,9 +108,9 @@ exit
 Makes sure that the shell never tries to execute Scala code.
 
 There will be situations in which TSK is neither available locally nor can be downloaded, for example because of a temporary network failure.
-In these scenarios the `source` step will fail, `run` function will have no chance to exit the script because it will be not defined.
+In these scenarios the `source` step will fail, `run` function will have no chance to exit the script because it won't even be defined.
 The explicit `exit` at the end of the TSK preamble is the last-resort protection from shell trying to execute the Scala code mindlessly
-(and with potential harm, remember that by default shells simply carry on and don't exit on failure).
+- and with potential harm! :fearful: Remember that (by default) shells simply carry on and don't exit on failure.
 
 ### Scala source code
 
