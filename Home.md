@@ -37,8 +37,8 @@ object URLGrep {
 ```
 
 Leaving stylistic choices aside, it is a syntactically valid Scala source file. One detail that stands out in particular is the first line.
-It is a Scala line comment (`// any sequence of characters up to end of line` syntax) - so Scala compiler ignores it anyway -
-but normally comments are meant to contain some helper information for humans. In TSK-powered scripts however, the first line(s) are meant to be executed by a Unix shell. These lines are called TSK preamble.
+Formally it is a Scala line comment (`// any sequence of characters up to end of line` syntax) - so Scala compiler ignores it anyway -
+but usually comments are meant to contain some helper information for humans. In TSK-powered scripts however, the first line(s) are meant to be executed by a Unix shell. These lines are called TSK preamble.
 
 So the high-level anatomy of a script powered by TSK is:
 - TSK preamble (shell commands disguised as Scala comment)
@@ -120,12 +120,38 @@ and with potential harm! :fearful: Remember that (by default) shells simply carr
 
 ### Scala source code
 
-This is just valid Scala syntax, plain and simple. If it's boring then that is by desing, sorry! :wink: No special constructs,
+This is just valid Scala syntax, plain and simple. If it's boring then that is by design, sorry! :smile: No special constructs,
 nothing that wouldn't be supported (or understood) by the existing Scala tooling. You can use all Scala constructs you would normally use
 in your Scala programs, but mind, that Scala compiler plugins (like the [Kind Projector](https://github.com/typelevel/kind-projector)) are not supported currently and possibly neither in the future. The TSK philosophy is to help you kick-start a thing, and to help you migrate
 to a fully blown (SBT / Mill) project when you need it, but not to try to replace the build tools.
 
 ## Runtime overview
+
+Because a script which is powered by TSK can be run even on some pretty minimal systems (as long they contain shell and `curl` / `wget`),
+quite a lot may be happening during a script run (during the first run in particular).
+
+Below is what is going to happen if you run the [example from README](https://github.com/tsk-tsk/tsk-tsk/blob/trunk/README.md#example)
+on a fresh Fedora Docker image. The steps can be marked with:
+- a single asterisk (*), meaning it is cached by default - it will be skipped during the subsequent runs
+(thanks to results of that step being cached on the disk).
+- a double asterisk (**), meaning that the step is not cached by default but can be made cached by a simple preamble tweak (described later)
+
+Without further ado, here's what happens when you run `./URLGrep.scala`:
+- the shell sees the Scala compiler pacifier (e.g. `//`), reports an error (which gets suppressed) and carries on
+- curl downloads the TSK bootloader script (**)
+- the TSK bootloader script downloads the actual TSK (**)
+- the shell sources the TSK definitions. This is side-effect free, but some small programs (like `uname`) are being run to detect
+the system and what is available already there. Additionally the script invocation arguments are being captured for your convenience,
+so you don't need to pass them explicitly to `run` function invocation.
+- `run` invocation completes the last bits necessary for the Scala program execution and executes it (using `exec`, which replaces the current process with Java Virtual Machine process, that runs the Scala program):
+  - [Coursier](https://get-coursier.io/) gets installed (*)
+  - [Bloop](https://scalacenter.github.io/bloop/) gets installed using Coursier (*)
+  - Bloop configuration is generated to the `.bloop` directory under the script's base directory (*)
+    - all dependencies of the script get downloaded using Coursier (*)
+  - Java Virtual Machine gets installed using Coursier (*)
+  - Scala code gets compiled using Bloop (results of the compilation land to one of the `.bloop` subdirectories). This is not cached in the current version of TSK, but the compilation is incremental anyway, so recompiles are quite fast. This is likely to be even faster in the future [with the caching added](https://github.com/tsk-tsk/tsk-tsk/issues/21).
+  - Java Virtual Machine is launched to execute the compiled Scala program
+- `exit` (nor the following Scala code) is not called because the script process has been replaced by the JVM (it's how `exec` works). But in case of TSK download failure the `run` function would be not defined and `exit` would stop the shell
 
 ## Resource aftermath
 
