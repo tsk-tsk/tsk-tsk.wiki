@@ -12,7 +12,7 @@ rich Scala ecosystem.
 
 If you are like me, you will want to get some comprehension of how things are going to work before running them.
 This section aims to give you the basic understanding of how TSK works:
-- [what goes into a script](Home#the-anatomy-of-a-tsk-powered-script)
+- [what goes into a script](Home#anatomy-of-a-tsk-powered-script)
 - [what happens at the run time](Home#runtime-overview)
 - and [what resources are used](Home#resource-aftermath)
 
@@ -20,7 +20,7 @@ Later sections refer to the information presented here.
 
 If you are more into live experiments, that's fine! Feel free to skip straight to the [[TSK features|Home#features]] or simply check out the [examples](https://github.com/tsk-tsk/tsk-tsk/tree/trunk/examples), that you can run, tweak and check the results.
 
-## The anatomy of a TSK-powered script
+## Anatomy of a TSK-powered script
 
 Let's recall the URLGrep script presented in the [README](https://github.com/tsk-tsk/tsk-tsk/blob/trunk/README.md#example):
 ```scala
