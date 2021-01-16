@@ -74,7 +74,7 @@ So this TSK preamble is made of four distinct instructions that the shell is goi
 // 2> /dev/null
 ```
 Hides shell commands from the Scala compiler.
-
+<details><summary>expand</summary>
 Without it, the Scala compiler would trip on the shell instructions that follow, preventing compilation, generating red squiggles
 in editors and other problems in Scala tooling.
 
@@ -84,7 +84,7 @@ are ignored). Shell detects the problem and reports it dutifully, but we suppres
 
 How is the error not stopping the shell from executing past that point? Well, by default shells don't stop on an error :smiley: -
 TSK leverages that quirk to harmoniously combine two different syntaxes in one file.
-
+</details>
 #### TSK functions import
 
 ```shell
