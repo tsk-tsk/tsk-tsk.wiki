@@ -85,6 +85,7 @@ are ignored). Shell detects the problem and reports it dutifully, but we suppres
 How is the error not stopping the shell from executing past that point? Well, by default shells don't stop on an error :smiley: -
 TSK leverages that quirk to harmoniously combine two different syntaxes in one file.
 </details>
+
 #### TSK functions import
 
 ```shell
@@ -92,12 +93,14 @@ source $(curl -sL https://git.io/boot-tsk | sh)
 ```
 Ensures that TSK is installed and makes its definitions available in the current scope.
 
+<details><summary>expand</summary>
 The shell construct `command_one $(command_two)` runs the `command_two` and passes its output as an argument to the `command_one` invocation.
 So in this case the `curl -sL https://git.io/boot-tsk | sh` command is being run first: `curl` downloads `boot-tsk`
 (the TSK bootloader script) and pipes it to the shell for evaluation.
 The bootloader installs the actual TSK and outputs the path to it.
 The path to TSK is then passed to the `source` command, which evaluates it, so all TSK definitions (most notably the `run` function)
 end up in the current scope and can be called later.
+</details>
 
 #### TSK execution
 
@@ -106,9 +109,11 @@ run
 ```
 Ensures that all required dependencies are downloaded, sources are compiled, runs the Scala program and exits the script.
 
+<details><summary>expand</summary>
 This is where the most of TSK action takes place. Various aspects of the runtime behaviour are controlled by TSK environment
 variables that you can set earlier in the TSK preamble. The most important of these variables is `dependencies` which
 enumerates libraries, that the script will use. The full reference of variables is available [here](https://github.com/tsk-tsk/tsk-tsk/wiki/Variable-reference).
+</details>
 
 #### Last-resort exit
 
@@ -118,10 +123,12 @@ exit
 
 Makes sure that the shell never tries to execute Scala code.
 
+<details><summary>expand</summary>
 There will be situations in which TSK is neither available locally nor can be downloaded, for example because of a temporary network failure.
 In these scenarios the `source` step will fail, `run` function will have no chance to exit the script because it won't even be defined.
 The explicit `exit` at the end of the TSK preamble is the last-resort protection from shell trying to execute the Scala code mindlessly -
 and with potential harm! :fearful: Remember that (by default) shells simply carry on and don't exit on failure.
+</details>
 
 ### Scala source code
 
