@@ -162,6 +162,8 @@ so you don't need to pass them explicitly to `run` function invocation.
 
 ## Resource aftermath
 
+While TSK feels almost like Bash, it is powered by quite a few dependencies, which must leave their footprint on the executing machine.
+
 ### Directories
 
 TSK stores data in the following locations:
@@ -187,7 +189,7 @@ The first run of a TSK-powered script (when cache can't be used yet) downloads a
 ```
 Some (typically much smaller) additional space will be consumed by extra libraries used by script and by results of script compilation.
 
-# Process space
+### Process space
 
 At the moment, every invocation of a TSK-powered script starts Bloop (unless it's running already), which keeps running in background
 in order to speed up subsequent compilations of the script (in case it's modified and re-run).
