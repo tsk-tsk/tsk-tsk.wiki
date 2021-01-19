@@ -162,6 +162,36 @@ so you don't need to pass them explicitly to `run` function invocation.
 
 ## Resource aftermath
 
+### Directories
+
+TSK stores data in the following locations:
+- `$HOME/.tsk` - cached versions of TSK (bootstrap and main scripts), Coursier and Bloop
+- `$COURSIER_CACHE` (or Coursier's [default](https://get-coursier.io/docs/cache) - `$HOME/.cache/coursier` on Linux) - JVM and libraries
+- `<script's base directory>/.bloop` - dynamically generated metadata needed by Bloop in order to compile the script and by IDEs/editors in order to support intelligent code edit and navigation features
+
+### Disk space and bandwidth
+
+The first run of a TSK-powered script (when cache can't be used yet) downloads and caches about 0.5 GB of dependencies on a fresh Fedora. The biggest individual files are JDK (in zipped and also unpacked form), Coursier, Scala (compiler and library) and Bloop:
+```
+[root@969072f595a8 ~]# find . -printf '%s %p\n'| sort -nr | head -10
+104073116 ./.cache/coursier/v1/https/github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u275-b01/OpenJDK8U-jdk_x64_linux_hotspot_8u275b01.tar.gz
+65420442 ./.cache/coursier/jvm/adopt@1.8.0-275/jre/lib/rt.jar
+58021744 ./.tsk/cs-v2.0.0
+52740040 ./.cache/coursier/jvm/adopt@1.8.0-275/src.zip
+30579829 ./.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.12.12/scala-library-2.12.12-javadoc.jar
+18334657 ./.cache/coursier/jvm/adopt@1.8.0-275/lib/tools.jar
+17842448 ./.cache/coursier/jvm/adopt@1.8.0-275/lib/ct.sym
+17512616 ./.cache/coursier/jvm/adopt@1.8.0-275/jre/lib/amd64/server/libjvm.so
+16477880 ./.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-compiler/2.12.12/scala-compiler-2.12.12-javadoc.jar
+13519037 ./.tsk/bloop-2.12_1.4.4-2-f9fd96b8
+```
+Some (typically much smaller) additional space will be consumed by extra libraries used by script and by results of script compilation.
+
+# Process space
+
+At the moment, every invocation of a TSK-powered script starts Bloop (unless it's running already), which keeps running in background
+in order to speed up subsequent compilations of the script (in case it's modified and re-run).
+
 # Features
 
 ## External libraries
