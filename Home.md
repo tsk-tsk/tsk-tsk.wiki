@@ -109,7 +109,7 @@ run
 <details><summary>Ensures that all required dependencies are downloaded, sources are compiled, runs the Scala program and exits the script.</summary>
 This is where the most of TSK action takes place. Various aspects of the runtime behaviour are controlled by TSK environment
 variables that you can set earlier in the TSK preamble. The most important of these variables is `dependencies` which
-enumerates libraries, that the script will use. The full reference of variables is available [here](https://github.com/tsk-tsk/tsk-tsk/wiki/Variable-reference).
+enumerates libraries, that the script will use. The full reference of variables is available <a href="https://github.com/tsk-tsk/tsk-tsk/wiki/Variable-reference">here</a>).
 </details>
 
 #### Last-resort exit
