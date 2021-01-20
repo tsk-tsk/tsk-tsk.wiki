@@ -12,7 +12,7 @@ rich Scala ecosystem.
 
 If you are like me, you will want to get some comprehension of how things are going to work before running them.
 This section aims to give you the basic understanding of how TSK works:
-- [what goes into a script](Home#anatomy-of-a-tsk-powered-script)
+- <a href="#anatomy-of-a-tsk-powered-script">what goes into a script]</a>
 - [what happens at the run time](Home#runtime-overview)
 - and [what resources are used](Home#resource-aftermath)
 
