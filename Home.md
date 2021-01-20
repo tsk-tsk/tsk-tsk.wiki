@@ -12,13 +12,13 @@ rich Scala ecosystem.
 
 If you are like me, you will want to get some comprehension of how things are going to work before running them.
 This section aims to give you the basic understanding of how TSK works:
-- <a href="#anatomy-of-a-tsk-powered-script">what goes into a script]</a>
-- [what happens at the run time](Home#runtime-overview)
-- and [what resources are used](Home#resource-aftermath)
+- <a href="#anatomy-of-a-tsk-powered-script">what goes into a script</a>
+- <a href="#runtime-overview">what happens at the run time</a>
+- and <a href="#resource-aftermath">what resources are used</a>
 
 Later sections refer to the information presented here.
 
-If you are more into live experiments, that's fine! Feel free to skip straight to the [[TSK features|Home#features]] or simply check out the [examples](https://github.com/tsk-tsk/tsk-tsk/tree/trunk/examples), that you can run, tweak and check the results.
+If you are more into live experiments, that's fine! Feel free to skip straight to the <a href="#features">TSK features</a> or simply check out the [examples](https://github.com/tsk-tsk/tsk-tsk/tree/trunk/examples), that you can run, tweak and check the results.
 
 ## Anatomy of a TSK-powered script
 
