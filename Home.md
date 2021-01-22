@@ -75,7 +75,7 @@ So this TSK preamble is made of four distinct instructions that the shell is goi
 ```shell
 // 2> /dev/null
 ```
-<details><summary>Hides shell commands from the Scala compiler. <mark>Read more</mark></summary>
+<details><summary>Hides shell commands from the Scala compiler. <small>Read more</small></summary>
 Without it, the Scala compiler would trip on the shell instructions that follow, preventing compilation, generating red squiggles
 in editors and other problems in Scala tooling.
 
