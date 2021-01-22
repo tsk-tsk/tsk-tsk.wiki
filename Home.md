@@ -93,7 +93,7 @@ TSK leverages that quirk to harmoniously combine two different syntaxes in one f
 source $(curl -sL https://git.io/boot-tsk | sh)
 ```
 
-<details><summary>Ensures that TSK is installed and makes its definitions available in the current scope. _[Read more]_</summary>
+<details><summary>Ensures that TSK is installed and makes its definitions available in the current scope. <button>Read more</button></summary>
 
 The shell construct `command_one $(command_two)` runs the `command_two` and passes its output as an argument to the `command_one` invocation.
 So in this case the `curl -sL https://git.io/boot-tsk | sh` command is being run first: `curl` downloads `boot-tsk`
