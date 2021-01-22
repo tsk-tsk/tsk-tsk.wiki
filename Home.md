@@ -92,6 +92,7 @@ source $(curl -sL https://git.io/boot-tsk | sh)
 ```
 
 <details><summary>Ensures that TSK is installed and makes its definitions available in the current scope.</summary>
+
 The shell construct `command_one $(command_two)` runs the `command_two` and passes its output as an argument to the `command_one` invocation.
 So in this case the `curl -sL https://git.io/boot-tsk | sh` command is being run first: `curl` downloads `boot-tsk`
 (the TSK bootloader script) and pipes it to the shell for evaluation.
