@@ -8,6 +8,8 @@ This page will explain you the basics of TSK, so you become comfortable with edi
 it will then demo the most important features of TSK, notably libraries and repositories, so your scripts can take the full advantage of
 rich Scala ecosystem.
 
+---
+
 # TSK Basics
 
 If you are like me, you will want to get some comprehension of how things are going to work before running them.
@@ -73,7 +75,7 @@ So this TSK preamble is made of four distinct instructions that the shell is goi
 ```shell
 // 2> /dev/null
 ```
-<details><summary>Hides shell commands from the Scala compiler.</summary>
+<details><summary>Hides shell commands from the Scala compiler. _[Read more]_</summary>
 Without it, the Scala compiler would trip on the shell instructions that follow, preventing compilation, generating red squiggles
 in editors and other problems in Scala tooling.
 
@@ -91,7 +93,7 @@ TSK leverages that quirk to harmoniously combine two different syntaxes in one f
 source $(curl -sL https://git.io/boot-tsk | sh)
 ```
 
-<details><summary>Ensures that TSK is installed and makes its definitions available in the current scope [click to read more]</summary>
+<details><summary>Ensures that TSK is installed and makes its definitions available in the current scope. _[Read more]_</summary>
 
 The shell construct `command_one $(command_two)` runs the `command_two` and passes its output as an argument to the `command_one` invocation.
 So in this case the `curl -sL https://git.io/boot-tsk | sh` command is being run first: `curl` downloads `boot-tsk`
