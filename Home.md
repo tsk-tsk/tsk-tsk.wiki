@@ -174,6 +174,15 @@ TSK stores data in the following locations:
 - `$COURSIER_CACHE` (or Coursier's [default](https://get-coursier.io/docs/cache) - `$HOME/.cache/coursier` on Linux) - JVM and libraries
 - `<script's base directory>/.bloop` - dynamically generated metadata needed by Bloop in order to compile the script and by IDEs/editors in order to support intelligent code edit and navigation features
 
+TSK doesn't offer any automated uninstallation, but deleting the above directories will wipe it out completely. This is also a safe operation
+because these directories are only caches for files that are either downloaded or derived from sources, so the worst consequence of deleting
+them will be that some time is spent for their regeneration.
+
+In case you happen to run TSK-powered scripts in a repository that is using Bloop already, be advised that TSK creates a Bloop project named
+after the script file name, without `*.scala` extension (for the example from the README it is `URLGrep`). A conflict will occur if you
+name your Bloop project the same and you might need to delete the `.bloop` directory and rename either the script or the project.
+Future versions of TSK will detect and properly report this situation.
+
 ### Disk space and bandwidth
 
 The first run of a TSK-powered script (when cache can't be used yet) downloads and caches about 0.5 GB of dependencies on a fresh Fedora. The biggest individual files are JDK (in zipped and also unpacked form), Coursier, Scala (compiler and library) and Bloop:
