@@ -79,6 +79,7 @@ So this TSK preamble is made of four distinct instructions that the shell is goi
 ```shell
 // 2> /dev/null \
 /*
+# put next shell instructions here
 ```
 
 <details><summary>Hides shell commands from the Scala compiler. (<i>click to expand</i>)</summary>
