@@ -92,6 +92,9 @@ are ignored). Shell detects the problem and reports it dutifully, but we suppres
 
 How is the error not stopping the shell from executing past that point? Well, by default shells don't stop on an error :smiley: -
 TSK leverages that quirk to harmoniously combine two different syntaxes in one file.
+
+The more powerful form of the pacifier leverages the [shell line-continuation character (`\` at the end of the line)](https://www.gnu.org/software/bash/manual/html_node/Escape-Character.html#Escape-Character) and the fact, that `/*` marks the beginning of a Scala block comment.
+
 </details>
 
 #### TSK functions import
