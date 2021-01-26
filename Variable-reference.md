@@ -32,6 +32,19 @@ exclusions | | List of excluded artifacts in format: `organization:name` (note, 
 main_class | | name of the main class (script entrypoint). If not given it's assumed to be `package.name.ScriptFileNameWithoutScalaExtension`, where `package.name` is the name used in the first `package` declaration found in the file (in other words, you can rely on the default if you name your main class the same as the script file and ensure it has a `main` method, either directly or inherited/mixed-in from something like [`App`](https://www.scala-lang.org/api/current/scala/App.html))
 coursier_version | `v2.0.0` | version of [Coursier](https://get-coursier.io/), the workhorse for JVM and library fetching
 bloop_version | `2.12:1.4.4-2-f9fd96b8` | version of [Bloop](https://scalacenter.github.io/bloop/) which is used to compile the Scala classes
+java_version | `8` | version of Java Virtual Machine to be used by Bloop and for running of your script. Values passed here are interpreted by Coursier and you may refer [its documentation](https://get-coursier.io/docs/cli-java.html#managed-jvms) to see what is supported.
+java_alpine | `openjdk8-jre` | version of Java used at Alpine in order to bootstrap Coursier (because Coursier binary can't be used on that system, for it is linked against a different libc)
 COURSIER_OPTS | | options passed to the Coursier binary. Typically you put [network proxy](https://get-coursier.io/docs/other-proxy.html#cli) and private repository [credentials configuration](https://get-coursier.io/docs/other-credentials) here.
 JAVA_OPTS | | options passed to the JVM invocation when the compiled program is being run. A good place to set memory limits.
 verbose | `just_progress` | set `true` for more insight into what happens in the background (written to standard error stream), `false` to only see fatal errors. In case of serious troubles, in addition to `verbose=true` also add `set -x` in a separate line. The default is `just_progress` which only shows progress of actions that can take more time.
+
+
+
+
+There is also one variable which is read by TSK bootstrap script (boot-tsk) rather than by TSK itself, but it is necessary for scripts
+that are meant to be able to work completely offline.
+
+
+Variable | Default |Description
+---------|---------|-----------
+**tsk_version** / **v** | trunk | version of TSK to be used. The boostrap will get the TSK script from disk if it exists in the given version, unless the version is `trunk`. The `trunk` version is treated like `latest`/`SNAPSHOT` - every run fetches it from GitHub anew. That may make sense if you want to always be able to use the latest features and bugfixes but might also introduce regressions and reliance on the network and GitHub being up, so for production use it is recommended to set the variable to a fixed version (name of a [git tag in TSK GitHub repository](https://github.com/tsk-tsk/tsk-tsk/tags)).
