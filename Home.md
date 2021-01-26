@@ -61,14 +61,7 @@ Look how would the shell syntax highlighting work for that line:
 ```shell
 // 2> /dev/null; source $(curl -sL https://git.io/boot-tsk | sh); run; exit
 ```
-Suddenly the grey comment is full of colours! What are the instructions about then? Let's see. Note, that in shell the semicolon character (`;`) is used to separate statements which occur in a single line. It's an equivalent of writing the same statements in multiple lines like these (I've let myself to add an extra comment to each):
-```shell
-// 2> /dev/null                                       # Scala compiler pacifier
-source $(curl -sL https://git.io/boot-tsk | sh)       # TSK functions import
-run                                                   # TSK execution
-exit                                                  # Last-resort exit
-```
-So this TSK preamble is made of four distinct instructions that the shell is going to execute - let's discuss them one by one.
+Suddenly the grey comment is full of colours! What are the instructions about then? Let's discuss them one by one.
 
 #### Scala compiler pacifier
 
@@ -79,7 +72,9 @@ So this TSK preamble is made of four distinct instructions that the shell is goi
 ```shell
 // 2> /dev/null \
 /*
-# put next shell instructions here
+# put other shell instructions here
+# in multiple lines
+*/
 ```
 
 <details><summary>Hides shell commands from the Scala compiler. (<i>click to expand</i>)</summary>
@@ -94,6 +89,17 @@ How is the error not stopping the shell from executing past that point? Well, by
 TSK leverages that quirk to harmoniously combine two different syntaxes in one file.
 
 The more powerful form of the pacifier leverages the [shell line-continuation character (`\` at the end of the line)](https://www.gnu.org/software/bash/manual/html_node/Escape-Character.html#Escape-Character) and the fact, that `/*` marks the beginning of a Scala block comment.
+Thanks to it you no longer need to cram all shell instructions in a single line, which comes handy if you want to use external libraries.
+Here is how the URLGrep's preamble would look with the powerful compiler pacifier:
+```shell
+// 2> /dev/null \
+/*
+source $(curl -sL https://git.io/boot-tsk | sh)
+run
+exit
+*/
+```
+Note, that the shell won't execute the last line (closing of Scala block comment - `*/`) because it is placed after the `exit`.
 
 </details>
 
