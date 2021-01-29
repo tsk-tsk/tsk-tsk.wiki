@@ -226,3 +226,36 @@ in order to speed up subsequent compilations of the script (in case it's modifie
 # Features
 
 ## External libraries
+
+Very often the standard libraries of Scala and Java are not good (or fun!) enough to solve a scripting task in a satisfying manner.
+Fortunately TSK makes it a breeze to use any library, as long as it is published to a maven repository.
+
+### Basics
+
+TSK will download and use all libraries that you specify in the `dependencies` environment variable, which you set in the script's preamble,
+at any place before `run`. The variable is expected to contain a list of whitespace-separated library coordinates in the format used by Coursier (`groupId::artifactId:version` for Scala libraries or `groupId:artifactId:version` for Java libraries - if you're familiar with SBT
+then you'll recognize that the colon `:` matches the function of SBT's percent `%` character). Each specified library is fetched with its all
+transitive dependencies.
+
+Because most often the length of `dependencies` variable is relatively large, it makes sense for the script's preamble to use
+the longer form of the <a href="#scala-compiler-pacifier">Scala compiler pacifier</a> - here's how a preamble could look like if you wanted
+your script to use ZIO (Scala-based) and jsoup (Java-based) libraries:
+```shell
+// 2> /dev/null \
+/*
+dependencies="
+  dev.zio::zio:1.0.4.1
+  org.jsoup:jsoup:jar:1.13.1
+"
+source $(curl -sL git.io/boot-tsk | sh)
+run
+exit
+*/
+```
+
+Please notice, that newlines are also whitespace characters and they let you conveniently put the individual coordinates into separate lines.
+Also, that the whole preamble is run by shell so you may take advantage of variable substitution rules if necessary.
+
+### Private repositories
+
+To be continued
