@@ -23,7 +23,7 @@ dependencies="
 
 Variable | Default |Description
 ---------|---------|-----------
-**scala_version** | 2.12.12 | version of Scala to be used in compilation and in resolution of libraries (in order to translate `group::artifact:version` to `group:artifact_scalamajordotminorversion:version`)
+| <div id="var_scala_version">**scala_version**</div> | 2.12.12 | version of Scala to be used in compilation and in resolution of libraries (in order to translate `group::artifact:version` to `group:artifact_scalamajordotminorversion:version`)
 sources | | Additional Scala source files (and directories) that the script uses (and therefore need to be compiled together with it). List of file/directory names, may also contain shell glob patterns. Example: `lib/*.scala`
 **dependencies** | | dependency list specification in format used by [Coursier](https://get-coursier.io/) (`group::artifact:version` or `group:artifact_scalamajordotminorversion:version`) separated by whitespace, including newlines. Example: `'com.typesafe.play::play-json:2.8.2 org.tpolecat::doobie-core:0.9.0'`
 repositories | | list of custom artifact repository URLs, which are used in dependency resolution for artifacts that can't be found in the [well-known](https://get-coursier.io/docs/other-repositories) public maven repositories (which are being used always by default). A whitespace (including newline) separated list of URLs. The values listed here are passed to `-r` option of Coursier ([see here for more information](https://get-coursier.io/docs/other-repositories))
