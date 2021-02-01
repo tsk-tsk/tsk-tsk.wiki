@@ -258,4 +258,19 @@ Also, that the whole preamble is run by shell so you may take advantage of varia
 
 ### Private repositories
 
-To be continued
+You can use libraries from any maven repository, including your company-internal one, by setting the <a href="#var_repositories"> `repositories` </a> variable to an appropriate value. Multiple repository URLs can be separated by whitespace, for example:
+```shell
+repositories="
+  http://dl.bintray.com/hseeberger/maven
+  https://nexus.mycompany.com/repository/maven
+"
+```
+
+### Repository credentials
+
+Sometimes maven repositories (especially the internal company ones) enforce authentication in order to access the libraries.
+Please use the `COURSIER_CREDENTIALS` variable in the way described by <a href="https://get-coursier.io/docs/other-credentials">docuentation of Coursier</a> (which powers TSK).
+You can use the <a href="#var_COURSIER_OPTS"> `COURSIER_OPTS` variable</a> to set them:
+```shell
+export COURSIER_CREDENTIALS="artifacts.foo.com(the realm) alex:my-pass"
+```
