@@ -269,7 +269,7 @@ repositories="
 ### Repository credentials
 
 Sometimes maven repositories (especially the internal company ones) enforce authentication in order to access the libraries.
-Please use the `COURSIER_CREDENTIALS` variable in the way described by <a href="https://get-coursier.io/docs/other-credentials">docuentation of Coursier</a> (which powers TSK).
+Please use the `COURSIER_CREDENTIALS` variable in the way described by <a href="https://get-coursier.io/docs/other-credentials">documentation of Coursier</a> (which powers TSK).
 You can use the <a href="#var_COURSIER_OPTS"> `COURSIER_OPTS` variable</a> to set them:
 ```shell
 export COURSIER_CREDENTIALS="artifacts.foo.com(the realm) alex:my-pass"
