@@ -275,6 +275,26 @@ You can use the <a href="#var_COURSIER_OPTS"> `COURSIER_OPTS` variable</a> to se
 export COURSIER_CREDENTIALS="artifacts.foo.com(the realm) alex:my-pass"
 ```
 
+### Access to external repositories from behind a proxy
+
+In some corporate environments you only can access external repositories through a proxy. In such cases you may pass the proxy parameters
+to TSK using the `COURSIER_OPTS` variable:
+```shell
+COURSIER_OPTS="-J-Dhttps.proxyHost=… -J-Dhttps.proxyPort=…"
+```
+
+### Fine-tuning dependency resolution
+
+When the list of dependencies of your script grows, the exact set of the resolved libraries will often be not what you expect, especially
+because of how transitive dependencies work.
+
+When you want to exclude some particular dependency completely, please use the <a href="#var_exclusions">`exclusions` variable</a>.
+
+When you want to force some library to be in a particular version, please use <a href="#var_forced_versions">`forced_versions`</a>.
+
+This will hopefully be all you'll need most of the time, but should you need any more advanced dependency management options,
+please keep in mind that TSK will pass everything defined in the <a href="#var_COURSIER_OPTS">`COURSIER_OPTS` variable</a> to Coursier.
+So you may use all the options provided to you by that tool (they are sometimes undocumented, but can be seen in the source code: [resolution options](https://github.com/coursier/coursier/blob/master/modules/cli/src/main/scala/coursier/cli/options/ResolutionOptions.scala), [dependency options](https://github.com/coursier/coursier/blob/master/modules/cli/src/main/scala/coursier/cli/options/DependencyOptions.scala).
 
 # Variable Reference
 
