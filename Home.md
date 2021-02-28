@@ -294,7 +294,7 @@ When you want to force some library to be in a particular version, please use <a
 
 This will hopefully be all you'll need most of the time, but should you need any more advanced dependency management options,
 please keep in mind that TSK will pass everything defined in the <a href="#var_COURSIER_OPTS">`COURSIER_OPTS` variable</a> to Coursier.
-So you may use all the options provided to you by that tool (they are sometimes undocumented, but can be seen in the source code: [resolution options](https://github.com/coursier/coursier/blob/master/modules/cli/src/main/scala/coursier/cli/options/ResolutionOptions.scala), [dependency options](https://github.com/coursier/coursier/blob/master/modules/cli/src/main/scala/coursier/cli/options/DependencyOptions.scala).
+So you may use all the options provided to you by that tool (they are sometimes undocumented, but can be seen in the source code: [resolution options](https://github.com/coursier/coursier/blob/master/modules/cli/src/main/scala/coursier/cli/options/ResolutionOptions.scala), [dependency options](https://github.com/coursier/coursier/blob/master/modules/cli/src/main/scala/coursier/cli/options/DependencyOptions.scala)).
 
 # Variable Reference
 
