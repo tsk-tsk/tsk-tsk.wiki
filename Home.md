@@ -4,8 +4,8 @@ TSK - The Scripting Kit aims to deliver the best possible experience of writing 
 It tries to combine the quick turnaround and zero-dependency approach of the Unix shell with the compile-time safety,
 modern functional programming features and rich library ecosystem of Scala.
 
-This page will explain you the basics of TSK, so you become comfortable with editing the scripts;
-it will then demo the most important features of TSK, notably libraries and repositories, so your scripts can take the full advantage of
+This page will explain to you the basics of TSK, so you become comfortable with editing the scripts;
+it will then demo the most important features of TSK, notably libraries and repositories, so your scripts can take full advantage of
 rich Scala ecosystem.
 
 ---
@@ -43,9 +43,9 @@ object URLGrep {
 }
 ```
 
-Leaving stylistic choices aside, it is a syntactically valid Scala source file. One detail that stands out in particular is the first line.
+Leaving stylistic choices aside, it is a syntactically valid Scala source file. One detail that stands out, in particular, is the first line.
 Formally it is a Scala line comment (`// any sequence of characters up to end of line` syntax) - so Scala compiler ignores it anyway -
-but usually comments are meant to contain some helper information for humans. In TSK-powered scripts however, the first line(s) are meant to be executed by a Unix shell. These lines are called TSK preamble.
+but usually, comments are meant to contain some helper information for humans. In TSK-powered scripts, however, the first line(s) are meant to be executed by a Unix shell. These lines are called TSK preamble.
 
 So the high-level anatomy of a script powered by TSK is:
 - TSK preamble (shell commands disguised as Scala comment)
@@ -56,12 +56,12 @@ Let's discuss both!
 ### TSK preamble
 
 Unlike Scala, a Unix shell does not treat lines starting with `//` as comments (shell comments start with `#`).
-For a Unix shell the TSK preamble is simply a sequence of instructions to execute.
+For a Unix shell, the TSK preamble is simply a sequence of instructions to execute.
 Look how would the shell syntax highlighting work for that line:
 ```shell
 // 2> /dev/null; source $(curl -sL https://git.io/boot-tsk | sh); run; exit
 ```
-Suddenly the grey comment is full of colours! What are the instructions about then? Let's discuss them one by one.
+Suddenly the grey comment is full of colors! What are the instructions about then? Let's discuss them one by one.
 
 #### Scala compiler pacifier
 
@@ -82,14 +82,14 @@ Without it, the Scala compiler would trip on the shell instructions that follow,
 in editors and other problems in Scala tooling.
 
 For the shell it's an invalid instruction - technically it is an attempt to execute a program specified by a path (`//`)
-but the path doesn't lead to any executable file but to a directory - to the root directory (`/`, as slashes at the end of a path
-are ignored). Shell detects the problem and reports it dutifully, but we suppress the error messages (`bash: //: Is a directory`) by redirecting them to `/dev/null`.
+but the path doesn't lead to any executable file but leads to a directory - to the root directory (`/`), as slashes at the end of a path
+are ignored. Shell detects the problem and reports it dutifully, but we suppress the error messages (`bash: //: Is a directory`) by redirecting them to `/dev/null`.
 
 How is the error not stopping the shell from executing past that point? Well, by default shells don't stop on an error :smiley: -
 TSK leverages that quirk to harmoniously combine two different syntaxes in one file.
 
 The more powerful form of the pacifier leverages the [shell line-continuation character (`\` at the end of the line)](https://www.gnu.org/software/bash/manual/html_node/Escape-Character.html#Escape-Character) and the fact, that `/*` marks the beginning of a Scala block comment.
-Thanks to it you no longer need to cram all shell instructions in a single line, which comes handy if you want to use external libraries.
+Thanks to it you no longer need to cram all shell instructions in a single line, which comes in handy if you want to use external libraries.
 Here is how the URLGrep's preamble would look with the powerful compiler pacifier:
 ```shell
 // 2> /dev/null \
@@ -126,7 +126,7 @@ run
 ```
 
 <details><summary>Ensures that all required dependencies are downloaded, sources are compiled, runs the Scala program and exits the script.(<i>click to expand</i>)</summary>
-This is where the most of TSK action takes place. Various aspects of the runtime behaviour are controlled by TSK environment
+This is where most of TSK action takes place. Various aspects of the runtime behavior are controlled by TSK environment
 variables that you can set earlier in the TSK preamble. The most important of these variables is `dependencies` which
 enumerates libraries, that the script will use. The full reference of variables is available <a href="https://github.com/tsk-tsk/tsk-tsk/wiki/Variable-reference">here</a>).
 </details>
@@ -139,8 +139,8 @@ exit
 
 <details><summary>Makes sure that the shell never tries to execute Scala code. (<i>click to expand</i>)</summary>
 
-There will be situations in which TSK is neither available locally nor can be downloaded, for example because of a temporary network failure.
-In these scenarios the `source` step will fail, `run` function will have no chance to exit the script because it won't even be defined.
+There will be situations in which TSK is neither available locally nor can be downloaded, for example, because of a temporary network failure.
+In these scenarios, the `source` step will fail, `run` function will have no chance to exit the script because it won't even be defined.
 The explicit `exit` at the end of the TSK preamble is the last-resort protection from shell trying to execute the Scala code mindlessly -
 and with potential harm! :fearful: Remember that (by default) shells simply carry on and don't exit on failure.
 </details>
@@ -149,12 +149,12 @@ and with potential harm! :fearful: Remember that (by default) shells simply carr
 
 This is just valid Scala syntax, plain and simple. If it's boring then that is by design, sorry! :smile: No special constructs,
 nothing that wouldn't be supported (or understood) by the existing Scala tooling. You can use all Scala constructs you would normally use
-in your Scala programs, but mind, that Scala compiler plugins (like the [Kind Projector](https://github.com/typelevel/kind-projector)) are not supported currently and possibly neither in the future. The TSK philosophy is to help you kick-start a thing, and to help you migrate
-to a fully blown (SBT / Mill) project when you need it, but not to try to replace the build tools.
+in your Scala programs, but mind, that Scala compiler plugins (like the [Kind Projector](https://github.com/typelevel/kind-projector)) are not supported currently and possibly neither in the future. The TSK philosophy is to help you kick-start a thing and to help you migrate
+to a full-blown (SBT / Mill) project when you need it, but not to try to replace the build tools.
 
 ## Runtime overview
 
-Because a script which is powered by TSK can be run even on some pretty minimal systems (as long they contain shell and `curl` / `wget`),
+Because a script that is powered by TSK can be run even on some pretty minimal systems (as long they contain shell and `curl` / `wget`),
 quite a lot may be happening during a script run (during the first run in particular).
 
 Below is what is going to happen if you run the [example from README](https://github.com/tsk-tsk/tsk-tsk/blob/trunk/README.md#example)
@@ -164,11 +164,11 @@ on a fresh Fedora Docker image. The steps can be marked with:
 - a double asterisk (**), meaning that the step is not cached by default but can be made cached by a simple preamble tweak (described later)
 
 Without further ado, here's what happens when you run `./URLGrep.scala`:
-- the shell sees the Scala compiler pacifier (e.g. `//`), reports an error (which gets suppressed) and carries on
+- the shell sees the Scala compiler pacifier (e.g. `//`), reports an error (which gets suppressed), and carries on
 - curl downloads the TSK bootloader script (**)
 - the TSK bootloader script downloads the actual TSK (**)
-- the shell sources the TSK definitions. This is side-effect free, but some small programs (like `uname`) are being run to detect
-the system and what is available already there. Additionally the script invocation arguments are being captured for your convenience,
+- the shell sources the TSK definitions. This is side-effect-free, but some small programs (like `uname`) are being run to detect
+the system and what is available already there. Additionally, the script invocation arguments are being captured for your convenience,
 so you don't need to pass them explicitly to `run` function invocation.
 - `run` invocation fetches the remaining dependencies, compiles and executes the Scala program using a Java Virtual Machine:
   - [Coursier](https://get-coursier.io/) gets installed (*)
@@ -178,7 +178,7 @@ so you don't need to pass them explicitly to `run` function invocation.
   - Java Virtual Machine gets installed using Coursier (*)
   - Scala code gets compiled using Bloop (results of the compilation land to one of the `.bloop` subdirectories). This is not cached in the current version of TSK, but the compilation is incremental anyway, so recompiles are quite fast. This is likely to be even faster in the future [with the caching added](https://github.com/tsk-tsk/tsk-tsk/issues/21).
   - Java Virtual Machine is launched to execute the compiled Scala program
-- `exit` is *not* being called because the script process has been already replaced by the JVM (it's done using `exec` call). But in case of TSK download failure the `run` function would be not defined and `exit` would stop the shell
+- `exit` is *not* being called because the script process has been already replaced by the JVM (it's done using `exec` call). But in case of TSK download failure, the `run` function would be not defined and `exit` would stop the shell
 
 ## Resource aftermath
 
@@ -189,7 +189,7 @@ While TSK feels almost like Bash, it is powered by quite a few dependencies, whi
 TSK stores data in the following locations:
 - `$HOME/.tsk` - cached versions of TSK (bootstrap and main scripts), Coursier and Bloop
 - `$COURSIER_CACHE` (or Coursier's [default](https://get-coursier.io/docs/cache) - `$HOME/.cache/coursier` on Linux) - JVM and libraries
-- `<script's base directory>/.bloop` - dynamically generated metadata needed by Bloop in order to compile the script and by IDEs/editors in order to support intelligent code edit and navigation features
+- `<script's base directory>/.bloop` - dynamically generated metadata needed by Bloop to compile the script and by IDEs/editors to support intelligent code edit and navigation features
 
 TSK doesn't offer any automated uninstallation, but deleting the above directories will wipe it out completely. This is also a safe operation
 because these directories are only caches for files that are either downloaded or derived from sources, so the worst consequence of deleting
@@ -216,25 +216,25 @@ The first run of a TSK-powered script (when cache can't be used yet) downloads a
 16477880 ./.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-compiler/2.12.12/scala-compiler-2.12.12-javadoc.jar
 13519037 ./.tsk/bloop-2.12_1.4.4-2-f9fd96b8
 ```
-Some (typically much smaller) additional space will be consumed by extra libraries used by script and by results of script compilation.
+Some (typically much smaller) additional space will be consumed by extra libraries used by a script and by results of script compilation.
 
 ### Process space
 
-At the moment, every invocation of a TSK-powered script starts Bloop (unless it's running already), which keeps running in background
-in order to speed up subsequent compilations of the script (in case it's modified and re-run).
+At the moment, every invocation of a TSK-powered script starts Bloop (unless it's running already), which keeps running in the background
+to speed up subsequent compilations of the script (in case it's modified and re-run).
 
 # Features
 
 ## External libraries
 
-Very often the standard libraries of Scala and Java are not good (or fun!) enough to solve a scripting task in a satisfying manner.
-Fortunately TSK makes it a breeze to use any library, as long as it is published to a maven repository.
+Very often the standard libraries of Scala and Java are not good (or fun!) enough to solve a scripting task satisfyingly.
+Fortunately, TSK makes it a breeze to use any library, as long as it is published to a maven repository.
 
 ### Basics
 
 TSK will download and use all libraries that you specify in the `dependencies` environment variable, which you set in the script's preamble,
 at any place before `run`. The variable is expected to contain a list of whitespace-separated library coordinates in the format used by Coursier (`groupId::artifactId:version` for Scala libraries or `groupId:artifactId:version` for Java libraries - if you're familiar with SBT
-then you'll recognize that the colon `:` matches the function of SBT's percent `%` character). Each specified library is fetched with its all
+then you'll recognize that the colon `:` matches the function of SBT's percent `%` character). Each specified library is fetched with all
 transitive dependencies.
 
 Because most often the length of `dependencies` variable is relatively large, it makes sense for the script's preamble to use
@@ -268,7 +268,7 @@ repositories="
 
 ### Repository credentials
 
-Sometimes maven repositories (especially the internal company ones) enforce authentication in order to access the libraries.
+Sometimes maven repositories (especially the internal company ones) enforce authentication to access the libraries.
 Please use the `COURSIER_CREDENTIALS` variable in the way described by <a href="https://get-coursier.io/docs/other-credentials">documentation of Coursier</a> (which powers TSK).
 You can use the <a href="#var_COURSIER_OPTS"> `COURSIER_OPTS` variable</a> to set them:
 ```shell
@@ -277,7 +277,7 @@ export COURSIER_CREDENTIALS="artifacts.foo.com(the realm) alex:my-pass"
 
 ### Access to external repositories from behind a proxy
 
-In some corporate environments you only can access external repositories through a proxy. In such cases you may pass the proxy parameters
+In some corporate environments, you only can access external repositories through a proxy. In such cases, you may pass the proxy parameters
 to TSK using the `COURSIER_OPTS` variable:
 ```shell
 COURSIER_OPTS="-J-Dhttps.proxyHost=… -J-Dhttps.proxyPort=…"
@@ -310,7 +310,7 @@ dependencies='
 '
 ```
 equivalently. You can also take advantage of the fact, that everything up to (and including) the `run` invocation is
-shell script, so without the double-quotes things are evaluated according to shell rules. Say you've got a library with
+a shell script, so without the double-quotes, things are evaluated according to shell rules. Say you've got a library with
 multiple components, sharing a single version. You may define it as a separate variable and refer to it within another
 expression:
 ```shell
@@ -341,10 +341,10 @@ Variable | Default |Description
 
 
 
-There is also one variable which is read by TSK bootstrap script (boot-tsk) rather than by TSK itself, but it is necessary for scripts
+There is also one variable that is read by TSK bootstrap script (boot-tsk) rather than by TSK itself, but it is necessary for scripts
 that are meant to be able to work completely offline.
 
 
 Variable | Default |Description
 ---------|---------|-----------
-| <p name="var_tsk_version"> **tsk_version** / **v** </p> | trunk | version of TSK to be used. The boostrap will get the TSK script from disk if it exists in the given version, unless the version is `trunk`. The `trunk` version is treated like `latest`/`SNAPSHOT` - every run fetches it from GitHub anew. That may make sense if you want to always be able to use the latest features and bugfixes but might also introduce regressions and reliance on the network and GitHub being up, so for production use it is recommended to set the variable to a fixed version (name of a [git tag in TSK GitHub repository](https://github.com/tsk-tsk/tsk-tsk/tags)).
+| <p name="var_tsk_version"> **tsk_version** / **v** </p> | trunk | version of TSK to be used. The bootstrap will get the TSK script from the disk if it exists in the given version unless the version is `trunk`. The `trunk` version is treated like `latest`/`SNAPSHOT` - every run fetches it from GitHub anew. That may make sense if you want to always be able to use the latest features and bug fixes but might also introduce regressions and reliance on the network and GitHub being up, so for production usage, it is recommended to set the variable to a fixed version (name of a [git tag in TSK GitHub repository](https://github.com/tsk-tsk/tsk-tsk/tags)).
