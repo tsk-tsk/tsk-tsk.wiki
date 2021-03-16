@@ -82,12 +82,12 @@ in editors and other problems in Scala tooling.
 
 From the shell's point of view, it's an invalid instruction - technically, it attempts to execute a program specified by a path (`//`).
 The path doesn't lead to any executable file but leads to a directory - to the root directory (`/`), as slashes at the end of a path
-are ignored. Shell detects the problem and reports it dutifully, but we suppress the error messages (`bash: //: Is a directory`) by redirecting them to `/dev/null`.
+get ignored. Shell detects the problem and reports it dutifully, but we suppress the error messages (`bash: //: Is a directory`) by redirecting them to `/dev/null`.
 
 How is the error not stopping the shell from executing past that point? Well, by default, shells don't stop on an error :smiley: -
 TSK leverages that quirk to combine two different syntaxes in one file harmoniously.
 
-The more powerful form of the pacifier leverages the [shell line-continuation character (`\` at the end of the line)](https://www.gnu.org/software/bash/manual/html_node/Escape-Character.html#Escape-Character) and the fact that `/*` marks the beginning of a Scala block comment.
+The more potent form of the pacifier leverages the [shell line-continuation character (`\` at the end of the line)](https://www.gnu.org/software/bash/manual/html_node/Escape-Character.html#Escape-Character) and the fact that `/*` marks the beginning of a Scala block comment.
 Thanks to it, you no longer need to cram all shell instructions in a single line, which comes in handy if you want to use external libraries.
 Here is how the URLGrep's preamble would look with the powerful compiler pacifier:
 ```shell
@@ -98,7 +98,7 @@ run
 exit
 */
 ```
-Note that the shell won't execute the last line (closing of Scala block comment - `*/`) because it is placed after the `exit`.
+Note that the shell won't execute the last line (closing of Scala block comment - `*/`) because the `exit` comes first.
 
 </details>
 
@@ -113,7 +113,7 @@ source $(curl -sL https://git.io/boot-tsk | sh)
 The shell construct `command_one $(command_two)` runs the `command_two` and passes its output as an argument to the `command_one` invocation.
 So, in this case, the `curl -sL https://git.io/boot-tsk | sh` command is being run first: `curl` downloads `boot-tsk` (the TSK bootloader script) and pipes it to the shell for evaluation.
 The bootloader installs the actual TSK and outputs the path to it.
-The path to TSK is then passed to the `source` command, which evaluates it, so all TSK definitions (most notably the `run` function)
+The path to TSK gets passed to the `source` command, which evaluates it, so all TSK definitions (most notably the `run` function)
 end up in the current scope and can be called later.
 </details>
 
@@ -124,9 +124,7 @@ run
 ```
 
 <details><summary>Ensures that all required dependencies are downloaded, sources are compiled, runs the Scala program and exits the script.(<i>click to expand</i>)</summary>
-This is where most of TSK action takes place. Various aspects of the runtime behavior are controlled by TSK environment
-variables that you can set earlier in the TSK preamble. The most important of these variables is `dependencies`, which
-enumerates libraries that the script will use. The full reference of variables is available <a href="https://github.com/tsk-tsk/tsk-tsk/wiki/Variable-reference">here</a>).
+Here is where most of TSK action takes place. Various aspects of the runtime behavior are controllable by TSK environment variables that you can set earlier in the TSK preamble. The most important of these variables is `dependencies`, which enumerates libraries that the script will use. The full reference of variables is available <a href="https://github.com/tsk-tsk/tsk-tsk/wiki/Variable-reference">here</a>).
 </details>
 
 #### Last-resort exit
@@ -137,7 +135,7 @@ exit
 
 <details><summary>Makes sure that the shell never tries to execute Scala code. (<i>click to expand</i>)</summary>
 
-There will be situations in which TSK is neither available locally nor can be downloaded. Because of a temporary network failure, for example.
+There will be situations in which TSK is neither available locally nor obtainable from the internet. Because of a temporary network failure, for example.
 In these scenarios, the `source` step will fail, `run` function will have no chance to exit the script because it won't even be defined.
 The explicit `exit` at the end of the TSK preamble is the last-resort protection from shell trying to execute the Scala code mindlessly -
 and with potential harm! :fearful: Remember that (by default) shells simply carry on and don't exit on failure.
@@ -145,38 +143,37 @@ and with potential harm! :fearful: Remember that (by default) shells simply carr
 
 ### Scala source code
 
-This is just valid Scala syntax, plain and simple. If it's boring, then that is by design, sorry! :smile: No special constructs,
-nothing that wouldn't be supported (or understood) by the existing Scala tooling. You can use all Scala constructs you would normally use
+Just some valid Scala syntax, plain and simple. If it's boring, then that is by design, sorry! :smile: No extraordinary constructs, no magic,
+nothing that wouldn't be supported (or understood) by the existing Scala tooling. You can use all Scala constructs you would typically use
 in your Scala programs, but mind that Scala compiler plugins (like the [Kind Projector](https://github.com/typelevel/kind-projector)) are not supported currently and possibly neither in the future. The goal of TSK is to help you kick-start a thing and to help you migrate
 to a full-blown (SBT / Mill) project when you need it, but not to try to replace the build tools.
 
 ## Runtime overview
 
-Because a script that TSK powers can be run even on some pretty minimal systems (as long they contain shell and `curl` / `wget`),
+Because one can run a TSK-powered script even on some pretty minimal systems (as long they contain shell and `curl` / `wget`),
 quite a lot may be happening during a script run (during the first run in particular).
 
 Below is what is going to happen if you run the [example from README](https://github.com/tsk-tsk/tsk-tsk/blob/trunk/README.md#example)
-on a fresh Fedora Docker image. The steps can be marked with:
-- a single asterisk (*), meaning it is cached by default - it will be skipped during the subsequent runs
-(thanks to the results of that step being cached on the disk).
-- a double asterisk (**), meaning that the step is not cached by default but can be made cached by a simple preamble tweak (described later)
+on a fresh Fedora Docker image. I'll be marking the steps with:
+- a single asterisk (*), meaning that TSK will cache the results of that step on the disk and skip it during the subsequent runs if nothing changed.
+- a double asterisk (**), meaning that you can make the step cacheable with a simple preamble tweak (described later)
 
 Without further ado, here's what happens when you run `./URLGrep.scala`:
 - the shell sees the Scala compiler pacifier (e.g. `//`), reports an error (which gets suppressed), and carries on
 - curl downloads the TSK bootloader script (**)
 - the TSK bootloader script downloads the actual TSK (**)
-- the shell sources the TSK definitions. This is side-effect-free, but some small programs (like `uname`) are being run to detect
-the system and what is available already there. Additionally, the script invocation arguments are being captured for your convenience,
+- the shell sources the TSK definitions. The sourcing is side-effect-free, but some small programs (like `uname`) still run to detect
+the system and what is available already there. Additionally, the script invocation arguments get captured for your convenience,
 so you don't need to pass them explicitly to `run` function invocation.
 - `run` invocation fetches the remaining dependencies, compiles and executes the Scala program using a Java Virtual Machine:
   - [Coursier](https://get-coursier.io/) gets installed (*)
   - [Bloop](https://scalacenter.github.io/bloop/) gets installed using Coursier (*)
-  - Bloop configuration is generated to the `.bloop` directory under the script's base directory (*)
+  - Bloop configuration gets generated to the `.bloop` directory under the script's base directory (*)
     - all dependencies of the script get downloaded using Coursier (*)
   - Java Virtual Machine gets installed using Coursier (*)
-  - Scala code gets compiled using Bloop (results of the compilation land to one of the `.bloop` subdirectories). This is not cached in the current TSK version, but the compilation is incremental anyway, so recompiles are quite fast. This is likely to be even faster in the future [with the caching added](https://github.com/tsk-tsk/tsk-tsk/issues/21).
-  - Java Virtual Machine is launched to execute the compiled Scala program
-- `exit` is *not* being called because the script process has been already replaced by the JVM (it's done using `exec` call). But in case of TSK download failure, the `run` function would be not defined, and `exit` would stop the shell
+  - Scala code gets compiled using Bloop (results of the compilation land to one of the `.bloop` subdirectories) (*).
+  - Java Virtual Machine gets launched to execute the compiled Scala program
+- `exit` does *not* get called because the JVM already replaced the script process (via an `exec` call). But in case of TSK download failure, the `run` function would be missing, and `exit` would stop the shell
 
 ## Resource aftermath
 
@@ -191,12 +188,12 @@ TSK stores data in the following locations:
 
 TSK doesn't offer any automated uninstallation, but deleting the above directories will wipe it out completely. This is also a safe operation
 because these directories are only caches for files that are either downloaded or derived from sources, so the worst consequence of deleting
-them will be that some time is spent for their regeneration.
+them will be that their regeneration takes some time.
 
 In case you happen to run TSK-powered scripts in a repository that is using Bloop already, be advised that TSK creates a Bloop project named
 after the script file name, without `*.scala` extension (for the example from the README, it is `URLGrep`). A conflict will occur if you
 name your Bloop project the same, and you might need to delete the `.bloop` directory and rename either the script or the project.
-Future versions of TSK will detect and properly report this situation.
+Future versions of TSK will detect and adequately report this situation.
 
 ### Disk space and bandwidth
 
