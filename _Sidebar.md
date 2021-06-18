@@ -12,3 +12,4 @@
 - [Features](#features)
   - [External libraries](#external-libraries)
 - [Variable reference](#variable-reference)
+- [Limitations, known issues](#limitations-known-issues)
