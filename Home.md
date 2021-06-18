@@ -341,3 +341,9 @@ that are meant to be able to work completely offline.
 Variable | Default |Description
 ---------|---------|-----------
 | <p name="var_tsk_version"> **tsk_version** / **v** </p> | trunk | version of TSK to be used. The bootstrap will get the TSK script from the disk if it exists in the given version unless that version is `trunk`. The `trunk` version is treated like `latest`/`SNAPSHOT` - every run fetches it from GitHub anew. That may make sense if you want to stay on top of the latest features and bug fixes. But might also introduce regressions and reliance on the network and GitHub being up, so for production usage, it is recommended to set the variable to a fixed version (name of a [git tag in TSK GitHub repository](https://github.com/tsk-tsk/tsk-tsk/tags)).
+
+# Limitations, known issues
+
+- fresh Debian and Ubuntu Docker images have neither `wget` nor `curl` so TSK won't work there
+- (undocumented currently) script debug mode (`source ~/.tsk/tsk-VERSION Script.scala`) works only with Bash
+- TSK may not support some less popular shells (for example Fish)
