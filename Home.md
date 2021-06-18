@@ -347,3 +347,5 @@ Variable | Default |Description
 - fresh Debian and Ubuntu Docker images have neither `wget` nor `curl` so TSK won't work there
 - (undocumented currently) script debug mode (`source ~/.tsk/tsk-VERSION Script.scala`) works only with Bash
 - TSK may not support some less popular shells (for example Fish)
+- [open issues from the bug tracker](https://github.com/tsk-tsk/tsk-tsk/issues?q=is%3Aissue+is%3Aopen+)
+- [issues closed with "wont' fix" label](https://github.com/tsk-tsk/tsk-tsk/issues?q=is%3Aclosed+label%3Awontfix+)
