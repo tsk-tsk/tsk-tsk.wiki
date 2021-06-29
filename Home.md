@@ -25,7 +25,7 @@ If you are more into live experiments, that's fine! Feel free to skip straight t
 
 Let's recall the URLGrep script presented in the [README](https://github.com/tsk-tsk/tsk-tsk/blob/trunk/README.md#example):
 ```scala
-// 2> /dev/null; source $(curl -sL https://git.io/boot-tsk | sh); run; exit
+// 2> /dev/null; . $(curl -sL https://git.io/boot-tsk | sh); run; exit
 
 object URLGrep {
 
@@ -58,7 +58,7 @@ Unlike Scala, a Unix shell does not treat lines starting with `//` as comments (
 For a Unix shell, the TSK preamble is simply a sequence of instructions to execute.
 Look how would the shell syntax highlighting work for that line:
 ```shell
-// 2> /dev/null; source $(curl -sL https://git.io/boot-tsk | sh); run; exit
+// 2> /dev/null; . $(curl -sL https://git.io/boot-tsk | sh); run; exit
 ```
 Suddenly the grey comment is full of colors! What are the instructions about then? Let's discuss them one by one.
 
@@ -93,7 +93,7 @@ Here is how the URLGrep's preamble would look with the powerful compiler pacifie
 ```shell
 // 2> /dev/null \
 /*
-source $(curl -sL https://git.io/boot-tsk | sh)
+. $(curl -sL https://git.io/boot-tsk | sh)
 run
 exit
 */
@@ -105,7 +105,7 @@ Note that the shell won't execute the last line (closing of Scala block comment 
 #### TSK functions import
 
 ```shell
-source $(curl -sL https://git.io/boot-tsk | sh)
+. $(curl -sL https://git.io/boot-tsk | sh)
 ```
 
 <details><summary>Ensures that TSK is installed and makes its definitions available in the current scope. (<i>click to expand</i>)</summary>
@@ -113,7 +113,7 @@ source $(curl -sL https://git.io/boot-tsk | sh)
 The shell construct `command_one $(command_two)` runs the `command_two` and passes its output as an argument to the `command_one` invocation.
 So, in this case, the `curl -sL https://git.io/boot-tsk | sh` command is being run first: `curl` downloads `boot-tsk` (the TSK bootloader script) and pipes it to the shell for evaluation.
 The bootloader installs the actual TSK and outputs the path to it.
-The path to TSK gets passed to the `source` command, which evaluates it, so all TSK definitions (most notably the `run` function)
+The path to TSK gets passed to the `.` (source) command, which evaluates it, so all TSK definitions (most notably the `run` function)
 end up in the current scope and can be called later.
 </details>
 
@@ -136,7 +136,7 @@ exit
 <details><summary>Makes sure that the shell never tries to execute Scala code. (<i>click to expand</i>)</summary>
 
 There will be situations in which TSK is neither available locally nor obtainable from the internet. Because of a temporary network failure, for example.
-In these scenarios, the `source` step will fail, `run` function will have no chance to exit the script because it won't even be defined.
+In these scenarios, the `.` (source) step will fail, `run` function will have no chance to exit the script because it won't even be defined.
 The explicit `exit` at the end of the TSK preamble is the last-resort protection from shell trying to execute the Scala code mindlessly -
 and with potential harm! :fearful: Remember that (by default) shells simply carry on and don't exit on failure.
 </details>
@@ -228,8 +228,8 @@ Fortunately, TSK makes it a breeze to use any library, as long as it is publishe
 ### Basics
 
 TSK will download and use all libraries that you specify in the `dependencies` environment variable, which you set in the script's preamble,
-at any place before `run`. The variable is expected to contain a list of whitespace-separated library coordinates in the format used by Coursier (`groupId::artifactId:version` for Scala libraries or `groupId:artifactId:version` for Java libraries - if you're familiar with SBT,
-then you'll recognize that the colon `:` matches the function of SBT's percent `%` character). Each specified library is fetched with all
+at any place before `run`. TSK expects the variable to contain a list of whitespace-separated library coordinates in the format used by Coursier (`groupId::artifactId:version` for Scala libraries or `groupId:artifactId:version` for Java libraries). If you're familiar with SBT,
+then you'll recognize that the colon `:` matches the function of SBT's percent `%` character. TSK uses Coursier to fetch all specified libraries along with all their
 transitive dependencies.
 
 Because most often the length of `dependencies` variable is relatively large, it makes sense for the script's preamble to use
@@ -242,7 +242,7 @@ dependencies="
   dev.zio::zio:1.0.4.1
   org.jsoup:jsoup:jar:1.13.1
 "
-source $(curl -sL git.io/boot-tsk | sh)
+. $(curl -sL git.io/boot-tsk | sh)
 run
 exit
 */
@@ -291,6 +291,19 @@ This will hopefully be all you'll need most of the time, but should you need any
 please keep in mind that TSK will pass everything defined in the <a href="#var_COURSIER_OPTS">`COURSIER_OPTS` variable</a> to Coursier.
 So you may use all the options provided to you by that tool (they are sometimes undocumented, but can be seen in the source code: [resolution options](https://github.com/coursier/coursier/blob/master/modules/cli/src/main/scala/coursier/cli/options/ResolutionOptions.scala), [dependency options](https://github.com/coursier/coursier/blob/master/modules/cli/src/main/scala/coursier/cli/options/DependencyOptions.scala)).
 
+## Offline operation
+
+As a general rule, TSK caches all results of its work (like downloaded JVMs, libraries) and reuses them on subsequent runs. Though caching of the TSK scripts themselves (`boot-tsk` and `tsk`) is up to the script's preamble. The preambles of many example scripts don't use caching, so they are shorter (among [other reasons](#why-many-examples-do-not-cache-tsk)). Yet in your scripts you probably want the TSK scripts to be cached too, so the script doesn't re-download TSK on every run. To do so, replace the ["TSK functions import"](#tsk-functions-import) preamble command (`. $(curl -sL https://git.io/boot-tsk | sh)`) with the following commands:
+```shell
+export v=TSK_VERSION_PLACEHOLDER
+. $(b=boot-tsk-$v u=git.io/$b; (cat ~/.tsk/$b || curl -sfL $u || wget -qO - $u) | sh)
+```
+(replace the `TSK_VERSION_PLACEHOLDER` with the [version of TSK that you want to use](https://github.com/tsk-tsk/tsk-tsk/tags))
+### Why many examples do not cache TSK
+- the TSK maintainers would need to update the examples with every release - without caching the examples will always use the latest TSK
+- a concise preamble may be easier to understand and less intimidating to newcomers (it's easier to do marketing for TSK if you will)
+- the overhead for re-downloading of TSK scripts is often negligible (they are two small text files)
+
 # Variable Reference
 
 You can control many aspects of the TSK behavior by setting environment variables.
@@ -323,13 +336,13 @@ Variable | Default |Description
 | <p name="var_forced_versions"> forced_versions </p> | | list of artifacts in explicitly stated versions that are to be used instead of the results of the automatic dependency resolution process. Commonly used when you depend on an older version of a library and the newer version is not backward compatible but some of the other dependencies pulls it in transitively. In `group::artifact:version` format (list separated by whitespace, including newlines) as the values are passed to the `--force-version` option of Coursier.
 | <p name="var_exclusions"> exclusions </p> | | List of excluded artifacts in format: `organization:name` (note, *no version* here). The list needs to be separated by whitespace including newlines. Used in cases the artifact resolution process transitively pulls in something that you don't want. Internally the entries are transformed into Coursier's option: `--exclude`.
 | <p name="var_main_class"> main_class </p> | | name of the main class (script entrypoint). If not given it's assumed to be `package.name.ScriptFileNameWithoutScalaExtension`, where `package.name` is the name used in the first `package` declaration found in the file (in other words, you can rely on the default if you name your main class the same as the script file and ensure it has a `main` method, either directly or inherited/mixed-in from something like [`App`](https://www.scala-lang.org/api/current/scala/App.html))
-| <p name="var_coursier_version"> coursier_version </p> | `v2.0.12` | version of [Coursier](https://get-coursier.io/), the workhorse for JVM and library fetching
+| <p name="var_coursier_version"> coursier_version </p> | `v2.0.16` | version of [Coursier](https://get-coursier.io/), the workhorse for JVM and library fetching
 | <p name="var_bloop_version"> bloop_version </p> | `2.12:1.4.8` | version of [Bloop](https://scalacenter.github.io/bloop/) which is used to compile the Scala classes
-| <p name="var_java_version"> java_version </p> | `8` | version of Java Virtual Machine to be used by Bloop and for running of your script. Values passed here are interpreted by Coursier and you may refer [its documentation](https://get-coursier.io/docs/cli-java.html#managed-jvms) to see what is supported.
+| <p name="var_java_version"> java_version </p> | `system` (or `8` if no JVM installed yet) | version of Java Virtual Machine to be used by Bloop and for running of your script. Values passed here are interpreted by Coursier and you may refer [its documentation](https://get-coursier.io/docs/cli-java.html#managed-jvms) to see what is supported.
 | <p name="var_java_alpine"> java_alpine </p> | `openjdk8-jre` | version of Java used at Alpine in order to bootstrap Coursier (because Coursier binary can't be used on that system, for it is linked against a different libc)
 | <p name="var_COURSIER_OPTS"> COURSIER_OPTS </p> | | options passed to the Coursier binary. Typically you put [network proxy](https://get-coursier.io/docs/other-proxy.html#cli) and private repository [credentials configuration](https://get-coursier.io/docs/other-credentials) here.
 | <p name="var_JAVA_OPTS"> JAVA_OPTS </p> | | options passed to the JVM invocation when the compiled program is being run. A good place to set memory limits.
-| <p name="var_verbose"> verbose </p> | `just_progress` | set `true` for more insight into what happens in the background (written to standard error stream), `false` to only see fatal errors. In case of serious troubles, in addition to `verbose=true` also add `set -x` in a separate line. The default is `just_progress` which only shows progress of actions that can take more time.
+| <p name="var_verbose"> verbose </p> | `just_progress` | set `true` for more insight into what happens in the background (written to standard error stream), `false` to only see fatal errors. Set `debug` if you are desperate: in addition to logs produced with `verbose=true` it will also run `set -x`, which will cause the shell to output every single command invocation. The default is `just_progress` which only shows progress of actions that can take more time.
 
 
 
@@ -346,6 +359,7 @@ Variable | Default |Description
 
 - fresh Debian and Ubuntu Docker images have neither `wget` nor `curl` so TSK won't work there
 - (undocumented currently) script debug mode (`source ~/.tsk/tsk-VERSION Script.scala`) works only with Bash
-- TSK may not support some less popular shells (for example Fish)
+- TSK doesn't support some shells; known cases are:
+    - [Fish](https://fishshell.com/) - because Fish won't let you execute a script that doesn not start with a proper shebang (like `#!/bin/sh`) and shebangs do not enjoy Scala compiler support yet, unfortunately
 - [open issues from the bug tracker](https://github.com/tsk-tsk/tsk-tsk/issues?q=is%3Aissue+is%3Aopen+)
 - [issues closed with "wont' fix" label](https://github.com/tsk-tsk/tsk-tsk/issues?q=is%3Aclosed+label%3Awontfix+)

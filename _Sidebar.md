@@ -11,5 +11,6 @@
   - [Resource aftermath](#resource-aftermath)
 - [Features](#features)
   - [External libraries](#external-libraries)
+  - [Offline operation](#offline-operation)
 - [Variable reference](#variable-reference)
 - [Limitations, known issues](#limitations-known-issues)
